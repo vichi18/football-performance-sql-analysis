@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS matches;
+
+CREATE TABLE matches (
+    match_id SERIAL PRIMARY KEY,
+    division TEXT,
+    match_date DATE,
+    match_time TIME,
+    home_team TEXT,
+    away_team TEXT,
+    home_goals INT,
+    away_goals INT,
+    full_time_result TEXT,
+    half_time_home_goals INT,
+    half_time_away_goals INT,
+    half_time_result TEXT,
+    home_shots INT,
+    away_shots INT,
+    home_shots_on_target INT,
+    away_shots_on_target INT,
+    home_fouls INT,
+    away_fouls INT,
+    home_corners INT,
+    away_corners INT,
+    home_yellow_cards INT,
+    away_yellow_cards INT,
+    home_red_cards INT,
+    away_red_cards INT,
+    league TEXT,
+    season TEXT
+);
