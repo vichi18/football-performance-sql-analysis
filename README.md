@@ -131,95 +131,70 @@ Schusseffizienz = Tore / Schüsse
 
 Auch hier wird `UNION ALL` verwendet, damit Heim- und Auswärtswerte gemeinsam pro Team analysiert werden können.
 
+
 ## Beispielergebnisse
 
-### Anzahl Spiele pro Liga
+Die folgenden Tabellen zeigen ausgewählte Resultate aus den SQL-Abfragen. Die vollständigen Queries befinden sich in `sql/05_analysis_queries.sql`.
 
-  league_name   | match_count 
-----------------+-------------
- La Liga        |         760
- Serie A        |         760
- Premier League |         760
- Bundesliga     |         612
- Ligue 1        |         612
+### 1. Anzahl Spiele pro Liga
 
-### Durchschnittliche Tore pro Spiel pro Liga
+| Liga | Anzahl Spiele |
+|---|---:|
+| La Liga | 380 |
+| Serie A | 380 |
+| Premier League | 380 |
+| Bundesliga | 306 |
+| Ligue 1 | 306 |
 
-  league_name   | avg_goals 
-----------------+-----------
- Bundesliga     |      3.13
- Ligue 1        |      2.98
- Premier League |      2.93
- La Liga        |      2.62
- Serie A        |      2.56
+### 2. Durchschnittliche Tore pro Spiel pro Liga
 
-### Mannschaften mit den meisten Toren (TOP 10)
+| Liga | Durchschnittliche Tore |
+|---|---:|
+| Bundesliga | 3.13 |
+| Ligue 1 | 2.98 |
+| Premier League | 2.93 |
+| La Liga | 2.62 |
+| Serie A | 2.56 |
 
-   team_name   | total_goals 
----------------+-------------
- Barcelona     |         204
- Bayern Munich |         198
- Paris SG      |         184
- Liverpool     |         172
- Inter         |         158
- Atalanta      |         156
- Real Madrid   |         156
- Marseille     |         148
- Man City      |         144
- Leverkusen    |         144
+### 3. Mannschaften mit den meisten Toren Top 5
 
-### Schusseffizienz pro Team (TOP 10)
+| Rang | Team | Tore |
+|---:|---|---:|
+| 1 | Barcelona | 102 |
+| 2 | Bayern Munich | 99 |
+| 3 | Paris SG | 92 |
+| 4 | Liverpool | 86 |
+| 5 | Inter | 79 |
 
-   team_name   | total_goals | total_shots | shot_efficiency_percent 
----------------+-------------+-------------+-------------------------
- Strasbourg    |         112 |         706 |                   15.86
- Marseille     |         148 |         952 |                   15.55
- Bayern Munich |         198 |        1280 |                   15.47
- Barcelona     |         204 |        1356 |                   15.04
- Brentford     |         132 |         882 |                   14.97
- Dortmund      |         142 |         958 |                   14.82
- Paris SG      |         184 |        1254 |                   14.67
- Lyon          |         130 |         886 |                   14.67
- Ath Madrid    |         136 |         936 |                   14.53
- Atalanta      |         156 |        1088 |                   14.34
+### 4. Schusseffizienz pro Team Top 5
 
-### Heimvorteil pro Liga
+| Rang | Team | Tore | Schüsse | Schusseffizienz |
+|---:|---|---:|---:|---:|
+| 1 | Strasbourg | 56 | 353 | 15.86% |
+| 2 | Marseille | 74 | 476 | 15.55% |
+| 3 | Bayern Munich | 99 | 640 | 15.47% |
+| 4 | Barcelona | 102 | 678 | 15.04% |
+| 5 | Brentford | 66 | 441 | 14.97% |
 
-  league_name   |  result  | matches 
-----------------+----------+---------
- Bundesliga     | Away win |    1158
- Bundesliga     | Draw     |     874
- Bundesliga     | Home win |    1472
- La Liga        | Away win |    1158
- La Liga        | Draw     |     874
- La Liga        | Home win |    1472
- Ligue 1        | Away win |    1158
- Ligue 1        | Draw     |     874
- Ligue 1        | Home win |    1472
- Premier League | Away win |    1158
- Premier League | Draw     |     874
- Premier League | Home win |    1472
- Serie A        | Away win |    1158
- Serie A        | Draw     |     874
- Serie A        | Home win |    1472
+### 5. Heimvorteil pro Liga
 
+| Liga | Heimsiege | Unentschieden | Auswärtssiege |
+|---|---:|---:|---:|
+| Bundesliga | 118 | 77 | 111 |
+| La Liga | 169 | 97 | 114 |
+| Ligue 1 | 143 | 62 | 101 |
+| Premier League | 155 | 93 | 132 |
+| Serie A | 151 | 108 | 121 |
 
-### Beispiel: Bundesliga-Tabelle Top 5
+### 6. Beispiel: Bundesliga-Tabelle Top 5
 
-league_name   |   team_name    | matches_played | points | goals_for | goals_against | goal_differenc
-e 
-----------------+----------------+----------------+--------+-----------+---------------+---------------
---
- Bundesliga     | Bayern Munich  |             68 |    164 |       198 |            64 |             13
-4
- Bundesliga     | Leverkusen     |             68 |    138 |       144 |            86 |              5
-8
- Bundesliga     | Ein Frankfurt  |             68 |    120 |       136 |            92 |              4
-4
- Bundesliga     | Dortmund       |             68 |    114 |       142 |           102 |              4
-0
- Bundesliga     | Freiburg       |             68 |    110 |        98 |           106 |              -
-8
+| Rang | Team | Spiele | Punkte | Tore | Gegentore | Tordifferenz |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Bayern Munich | 34 | 82 | 99 | 32 | 67 |
+| 2 | Leverkusen | 34 | 69 | 72 | 43 | 29 |
+| 3 | Ein Frankfurt | 34 | 60 | 68 | 46 | 22 |
+| 4 | Dortmund | 34 | 57 | 71 | 51 | 20 |
+| 5 | Freiburg | 34 | 55 | 49 | 53 | -4 |
 
 
 ## Projekt ausführen

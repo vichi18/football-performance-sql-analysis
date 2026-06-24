@@ -94,7 +94,7 @@ SELECT
 	COUNT (*) AS matches
 FROM matches m
 JOIN leagues l 
-	ON m.league_id = m.league_id
+	ON m.league_id = l.league_id
 
 GROUP BY 
 	l.league_name,
